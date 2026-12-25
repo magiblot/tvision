@@ -574,8 +574,10 @@ void TEditor::handleEvent( TEvent& event )
                 else if( event.what == evMouseWheel )
                     {
                     TEvent ev = event;
-                    vScrollBar->handleEvent(ev);
-                    hScrollBar->handleEvent(ev);
+                    if( hScrollBar != 0 )
+                        hScrollBar->handleEvent(ev);
+                    if( vScrollBar != 0 )
+                        vScrollBar->handleEvent(ev);
                     }
                 setCurPtr(getMousePtr(event.mouse.where), selectMode);
                 selectMode |= smExtend;
